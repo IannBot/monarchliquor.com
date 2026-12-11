@@ -1,0 +1,60 @@
+---
+layout: layouts/article.njk
+title: "Holiday Liquor Gift Delivery in Austin | Monarch Liquor"
+description: "How to send a bottle as a holiday gift in Austin: order online, add the recipient's address and a note, and Monarch Liquor delivers Monday to Saturday."
+headline: "Holiday Liquor Gift Delivery in Austin"
+cardTitle: "Holiday Gift Delivery in Austin"
+crumb: "Holiday Gift Delivery"
+summary: "To send a bottle as a holiday gift in Austin, order from Monarch Liquor's online store, enter the recipient's address, and add a gift note in the delivery instructions at checkout. We deliver from our East Austin and Lakeway stores Monday through Saturday during store hours. The recipient must be 21 or older and show a valid photo ID at the door."
+datePublished: "2026-12-11"
+dateModified: "2026-12-11"
+image: "/images/wines-display-1280.jpg"
+card: { src: "/images/wines-display-768.jpg", webp: "/images/wines-display-768.webp", width: 768, height: 432, alt: "Wine bottles on display on a store shelf" }
+schema:
+  article: true
+  breadcrumbs:
+    - { name: Home, url: / }
+    - { name: Guides, url: /guides/ }
+    - { name: "Holiday Gift Delivery", url: /guides/holiday-gift-delivery-austin.html }
+ctaHeading: "Send a Bottle Across Town"
+ctaText: "Pick the bottle, add the address and a note, and our team packs and delivers it from our own shelves."
+---
+        <p>A good bottle is one of the easiest holiday gifts to get right, and you don't have to drive it over yourself. If the person you're shopping for lives in Austin, Lakeway, or around Lake Travis, we can bring it to their door. Here's how holiday gift delivery works at Monarch, and what to send.</p>
+
+        <h2>How Do I Send Alcohol as a Gift in Austin?</h2>
+        <ol>
+          <li><strong>Shop online.</strong> Pick the bottle from our online store, the same shelves you'd browse at our <a href="/east-austin.html">East Austin</a> or <a href="/lakeway.html">Lakeway</a> store.</li>
+          <li><strong>Enter the recipient's address</strong> at checkout and choose delivery.</li>
+          <li><strong>Add a note.</strong> Put the gift message and any gate code or "call when outside" instructions in the delivery instructions. We'll bring the order to your recipient.</li>
+          <li><strong>Give them a heads-up.</strong> The person who answers the door must be 21 or older and show a valid government-issued photo ID, so it helps if they know something's coming.</li>
+        </ol>
+
+        <div class="shop-callout">
+          <p><strong>Send a gift:</strong> choose a bottle, add the recipient's address and your note at checkout.</p>
+          {% order "guide-callout", "SHOP GIFT BOTTLES", "btn-primary" %}
+        </div>
+
+        <h2>When Do Holiday Deliveries Go Out?</h2>
+        <p>{{ delivery.terms.timing.text }} There's no delivery on Sundays, Christmas Day, or New Year's Day, when Texas law closes liquor stores. That makes Saturday the last delivery day of any weekend, so plan around it.</p>
+        <p>Hours can change around Christmas Eve and New Year's Eve. Before you count on a same-day delivery that week, check the hours on our <a href="/east-austin.html">East Austin</a> and <a href="/lakeway.html">Lakeway</a> store pages, or call the store.</p>
+
+        <h2>What Does Delivery Cost?</h2>
+        <p><strong>Delivery fee:</strong> {{ delivery.terms.fee.text }} {{ delivery.terms.largeOrders.text }} For a big gift order, that means sending it to an address where you'll be. Full terms are on our <a href="/delivery.html">delivery page</a>.</p>
+
+        <h2>What Bottles Make Good Gifts?</h2>
+        <h3>For the bourbon or whiskey fan</h3>
+        <p>A Texas whiskey makes a gift with a story. Garrison Brothers, Balcones, and Still Austin are all made within a few hours of Austin. Our <a href="/guides/best-bourbon-whiskey-austin.html">bourbon and whiskey staff picks</a> cover every price point if you'd rather give a classic Kentucky bottle.</p>
+        <h3>For the host who has everything</h3>
+        <p>Bubbles never go to waste between Christmas and New Year's. Champagne is the splurge; Spanish Cava and French Cr&eacute;mant are made the same way for much less. Our <a href="/guides/best-wines-under-20-austin.html">wines under $20 guide</a> has the bottles we recommend most.</p>
+        <h3>For the tequila or cocktail person</h3>
+        <p>A good reposado tequila or a Texas spirit like Desert Door sotol is a welcome change from the usual whiskey. Pair it with a recipe from our <a href="/guides/classic-cocktails-at-home.html">classic cocktails guide</a> and you've given them a plan for the evening too.</p>
+        <h3>For the office or a group</h3>
+        <p>Sending the same bottle to several people, or stocking a holiday party? Our <a href="/guides/how-much-alcohol-for-a-party.html">party quantities guide</a> helps with the math, and a quick call to either store can sort out a larger order.</p>
+
+        <h2>Common Questions</h2>
+        <h3>Can I send a gift to someone who isn't home?</h3>
+        <p>No. We can't leave alcohol unattended. Someone 21 or older with a valid photo ID has to accept the order, and an order nobody can accept goes back to the store.</p>
+        <h3>Do you deliver gifts on Sunday?</h3>
+        <p>No. Texas liquor stores are closed on Sunday, so deliveries run Monday through Saturday. Our <a href="/guides/texas-liquor-laws-explained.html">Texas liquor laws guide</a> explains why.</p>
+        <h3>Will you deliver to my recipient's neighborhood?</h3>
+        <p>Both stores deliver from their own shelves. {{ delivery.zoneFallback }}</p>

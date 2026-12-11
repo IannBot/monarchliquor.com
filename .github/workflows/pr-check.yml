@@ -1,0 +1,30 @@
+name: Check pull request
+
+# Runs the same checks as the deploy workflow on every pull request, so a
+# weekly guide or refresh is validated before anyone merges it. Nothing is
+# published from here; merging to master is what deploys.
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: _site
+          retention-days: 7
