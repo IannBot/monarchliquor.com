@@ -29,7 +29,7 @@ Static Eleventy site for Monarch Liquor (East Austin and Lakeway, TX). The goal 
 
 Run `npm run check:freshness` and work through its warnings:
 
-- **Holiday hours** for the next six weeks go in `hours.holidays` in `src/_data/business.js` (Christmas Eve, New Year's Eve, July 4th and similar). Ask the owner for the hours; don't guess.
+- **Holiday hours** are automatic: TABC closures (Sunday, Thanksgiving, Christmas Day, New Year's Day, and the Monday after when Christmas or New Year's falls on a Sunday) are closed, and Christmas Eve, New Year's Eve and July 4th show regular hours, because the owner's rule is to open every day TABC allows. Add a manual entry in `hours.holidays` only when the owner gives different hours for a date.
 - **Guides older than six months:** re-check facts and bottle picks, update the text, and bump `dateModified`.
 - **Delivery terms** older than 90 days (`reviewedOn` in `src/_data/delivery.js`): ask the owner to re-confirm.
 - **FAQs:** add questions customers actually asked (calls, Google reviews, Google Business Profile Q&A) to `src/_data/faqs.js`; they flow into the FAQ page, the schema, and `llms.txt`.
