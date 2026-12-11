@@ -3,7 +3,7 @@
 // and the build prints a warning for anything still unconfirmed.
 //
 // Terms below marked confirmed were supplied by the owner on 2026-09-21.
-// OWNER TODO: the delivery zones (with ZIP lists) are still open.
+// Delivery zones and ZIP lists: proposed 2026-12-11 (see zones below).
 
 const EAST = "(512) 614-4949";
 const LAKE = "(512) 300-0065";
@@ -59,22 +59,63 @@ export default {
   // Shown wherever a zone claim is unconfirmed.
   zoneFallback: `Call East Austin ${EAST} or Lakeway ${LAKE} to confirm delivery to your address.`,
 
+  // ZIP lists proposed 2026-12-11 from the owner's rule: a store delivers to a
+  // ZIP when the round trip is about 30 minutes or less, borderline ZIPs are
+  // included, and Lakeway never crosses Lake Travis (no Lago Vista, Jonestown,
+  // Point Venture or Spicewood). Drive times are estimates, not measured.
+  // A ZIP belongs to one store only; the checker stops at the first match.
   zones: [
     {
       storeId: "east-austin",
-      label: "East Austin and Central Austin",
-      sentence: "East Austin and Central Austin",
-      neighborhoods: ["East Austin", "Central Austin"],
-      zips: [], // OWNER TODO
-      confirmed: false,
+      label: "East, Central, and South-Central Austin, Downtown, and Mueller",
+      sentence: "East, Central, and South-Central Austin, Downtown, and Mueller",
+      neighborhoods: [
+        "East Austin", "Central Austin", "Downtown", "Mueller", "Cherrywood",
+        "Windsor Park", "French Place", "Hyde Park", "Clarksville", "Tarrytown",
+        "Travis Heights", "Bouldin", "Zilker", "Holly", "Montopolis", "Crestview",
+        "Allandale", "Brentwood", "West Campus", "Rosedale", "Westlake",
+      ],
+      zips: [
+        "78701", "78702", "78703", "78704", "78705", "78712", "78721", "78722",
+        "78723", "78741", "78751", "78752", "78756",
+        // Borderline (about 15 to 18 minutes each way), included per owner.
+        "78719", "78724", "78725", "78731", "78744", "78745", "78746", "78753",
+        "78754", "78757", "78758",
+      ],
+      zipNames: {
+        78701: "Downtown", 78702: "East Austin", 78703: "Clarksville and Tarrytown",
+        78704: "South Austin, Zilker and Travis Heights", 78705: "West Campus and North University",
+        78712: "UT campus", 78719: "Airport area", 78721: "MLK and Johnny Morris",
+        78722: "Cherrywood and French Place", 78723: "Mueller and Windsor Park",
+        78724: "Northeast Austin", 78725: "Hornsby Bend", 78731: "Northwest Hills",
+        78741: "Riverside and Montopolis", 78744: "Southeast Austin", 78745: "South Austin",
+        78746: "Westlake and Rollingwood", 78751: "Hyde Park", 78752: "St. Johns",
+        78753: "North Lamar and Rundberg", 78754: "Northeast Austin and Dessau",
+        78756: "Brentwood and Rosedale", 78757: "Crestview and Allandale", 78758: "North Burnet",
+      },
+      confirmed: true,
     },
     {
       storeId: "lakeway",
-      label: "all Lakeway neighborhoods, Steiner Ranch, and the Lake Travis area",
-      sentence: "All Lakeway neighborhoods, Steiner Ranch, and the Lake Travis area",
-      neighborhoods: ["Lakeway", "Steiner Ranch", "Lake Travis"],
-      zips: [], // OWNER TODO
-      confirmed: false,
+      label: "Lakeway, Bee Cave, Steiner Ranch, Hudson Bend, and the south shore of Lake Travis",
+      sentence: "Lakeway, Bee Cave, Steiner Ranch, Hudson Bend, and the south shore of Lake Travis",
+      neighborhoods: [
+        "Lakeway", "Bee Cave", "Steiner Ranch", "Hudson Bend", "Rough Hollow",
+        "Apache Shores", "Spanish Oaks", "Falconhead", "Four Points", "River Place",
+        "Davenport", "Lost Creek", "Barton Creek", "Lake Travis",
+      ],
+      zips: [
+        "78734", "78738", "78732",
+        // Borderline (about 15 to 18 minutes each way), included per owner.
+        "78726", "78730", "78733", "78735", "78736",
+      ],
+      zipNames: {
+        78726: "Four Points", 78730: "River Place and Lake Austin", 78732: "Steiner Ranch",
+        78733: "Davenport and Rob Roy", 78734: "Lakeway, Hudson Bend and Apache Shores",
+        78735: "Barton Creek and Lost Creek", 78736: "Southwest Oak Hill",
+        78738: "Bee Cave, Spanish Oaks and Falconhead",
+      },
+      confirmed: true,
     },
   ],
 };

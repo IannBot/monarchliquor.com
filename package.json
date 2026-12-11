@@ -10,7 +10,9 @@
     "check:links": "node scripts/check-links.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "test": "node --test lib/**/*.test.js",
-    "check": "npm run build && npm run check:links && npm run check:seo && npm test"
+    "check": "npm run build && npm run check:links && npm run check:seo && npm test && npm run check:freshness",
+    "new-guide": "node scripts/new-guide.mjs",
+    "check:freshness": "node scripts/check-freshness.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -7,10 +7,44 @@ import { statutoryHolidays } from "../../lib/hours.js";
 
 const SHARED_PHONE = { display: "(512) 614-4949", tel: "+15126144949", href: "tel:5126144949" };
 
-// Statutory Texas closures for this year and next, plus any manual overrides.
-function mergeHolidays(manual) {
+// Regular hours, 24h local time. null = closed all day.
+const WEEKLY = {
+  mon: { open: "10:00", close: "21:00" },
+  tue: { open: "10:00", close: "21:00" },
+  wed: { open: "10:00", close: "21:00" },
+  thu: { open: "10:00", close: "21:00" },
+  fri: { open: "10:00", close: "21:00" },
+  sat: { open: "10:00", close: "21:00" },
+  sun: null,
+};
+
+// Holidays when TABC lets package stores open. The owner's rule (Dec 2026): Monarch
+// is open every day TABC allows, at regular hours. Listing these makes the store
+// pages, schema and llms.txt say "open" instead of leaving shoppers to guess.
+// Skipped when the date is a Sunday (closed by law) or already a statutory closure.
+const OPEN_HOLIDAYS = [
+  ["12-24", "Christmas Eve"],
+  ["12-31", "New Year's Eve"],
+  ["07-04", "Independence Day"],
+];
+function openHolidays(year, weekly, closures) {
+  const keys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const closed = new Set(closures.map((h) => h.date));
+  return OPEN_HOLIDAYS.flatMap(([md, label]) => {
+    const date = `${year}-${md}`;
+    const w = weekly[keys[new Date(date + "T12:00:00Z").getUTCDay()]];
+    return w && !closed.has(date) ? [{ date, label, open: w.open, close: w.close }] : [];
+  });
+}
+
+// Statutory Texas closures (TABC: package stores close Sunday, Thanksgiving Day,
+// Christmas Day and New Year's Day, plus the following Monday when Christmas or
+// New Year's falls on a Sunday; https://www.tabc.texas.gov/faqs/) and open
+// holidays at regular hours, for this year and next, plus any manual overrides.
+function mergeHolidays(manual, weekly) {
   const year = new Date().getFullYear();
-  const auto = [...statutoryHolidays(year), ...statutoryHolidays(year + 1)];
+  const closures = [...statutoryHolidays(year), ...statutoryHolidays(year + 1)];
+  const auto = [...closures, ...openHolidays(year, weekly, closures), ...openHolidays(year + 1, weekly, closures)];
   const byDate = new Map(auto.map((h) => [h.date, h]));
   for (const h of manual) byDate.set(h.date, h);
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
@@ -36,25 +70,16 @@ export default {
   },
 
   hours: {
-    // 24h local time. null = closed all day.
-    weekly: {
-      mon: { open: "10:00", close: "21:00" },
-      tue: { open: "10:00", close: "21:00" },
-      wed: { open: "10:00", close: "21:00" },
-      thu: { open: "10:00", close: "21:00" },
-      fri: { open: "10:00", close: "21:00" },
-      sat: { open: "10:00", close: "21:00" },
-      sun: null,
-    },
+    weekly: WEEKLY,
     sundayNote: "Closed Sundays (Texas law)",
-    holidayNote: "Open every holiday except Sundays, Thanksgiving Day, Christmas Day, and New Year's Day.",
-    // Holiday overrides. OWNER TODO: supply the coming year's holiday hours.
+    holidayNote: "Open every holiday except Sundays, Thanksgiving Day, Christmas Day, and New Year's Day (and the Monday after, when Christmas or New Year's falls on a Sunday).",
+    // Holiday overrides (shorter hours on a given date, for example).
     // Shape: { date: "2026-12-25", label: "Christmas Day", closed: true }
     //     or { date: "2026-12-24", label: "Christmas Eve", open: "10:00", close: "18:00" }
     // Manual entries here override the automatic ones for the same date.
     holidays: mergeHolidays([
       // e.g. { date: "2026-12-24", label: "Christmas Eve", open: "10:00", close: "18:00" },
-    ]),
+    ], WEEKLY),
   },
 
   stores: [

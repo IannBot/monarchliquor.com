@@ -8,7 +8,7 @@ export default {
   delivery: [
     {
       q: "Where do you deliver?",
-      a: "Our East Austin store delivers across East and Central Austin, and our Lakeway store delivers to all Lakeway neighborhoods, Steiner Ranch, and the Lake Travis area. Not sure if you're in our zone? Call East Austin at (512) 614-4949 or Lakeway at (512) 300-0065 and we'll check.",
+      a: "Our East Austin store delivers across East, Central, and South-Central Austin, Downtown, and Mueller, and our Lakeway store delivers to Lakeway, Bee Cave, Steiner Ranch, Hudson Bend, and the south shore of Lake Travis. Type your ZIP into the checker on our delivery page, or if you're not sure, call East Austin at (512) 614-4949 or Lakeway at (512) 300-0065 and we'll check.",
     },
     {
       q: "How much does delivery cost?",

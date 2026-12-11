@@ -4,6 +4,10 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # Daily rebuild of master so build-time facts stay current: upcoming holiday
+  # notices on the store pages and next year's holiday list in the schema.
+  schedule:
+    - cron: "15 6 * * *"
 
 permissions:
   contents: read
