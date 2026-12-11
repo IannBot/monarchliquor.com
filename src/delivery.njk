@@ -115,7 +115,7 @@ schema:
           <div class="location-card reveal">
             <h3><a href="{{ zs.url }}">From {{ zs.shortName }}</a></h3>
             <p><svg class="icon icon--map-pin" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg> {{ zs.address.street }}, {{ zs.address.locality }}, {{ zs.address.region }} {{ zs.address.postalCode }}</p>
-            <p><svg class="icon icon--truck" aria-hidden="true" focusable="false"><use href="#i-truck"/></svg> {% if zone.confirmed %}Serving {{ zone.label }}{% else %}{{ delivery.zoneFallback }}{% endif %}</p>
+            <p><svg class="icon icon--truck" aria-hidden="true" focusable="false"><use href="#i-truck"/></svg> {% if zone.confirmed %}Serving {{ zone.label }}{% if zone.zips | length %} (ZIP codes {{ zone.zips | join(", ") }}){% endif %}{% else %}{{ delivery.zoneFallback }}{% endif %}</p>
             <p><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> <a href="{{ zs.phone.href }}">{{ zs.phone.display }}</a></p>
             <p><svg class="icon icon--clock" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> {% set statusStore = zs %}{% include "partials/hours-status.njk" %}</p>
           </div>
