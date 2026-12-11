@@ -8,7 +8,7 @@ Status: `next` = ready to write, `blocked` = needs a fact from the owner first, 
 |---|---|---|---|---|
 | holiday-gift-delivery-austin | liquor gift delivery Austin | Gift orders are delivery orders; peak demand before Christmas | 2026-12-14 | drafted 2026-12-11 |
 | new-years-eve-champagne-austin | champagne for New Year's Eve Austin | Big-basket bubbles orders; links to wine guide | 2026-12-22 | next |
-| corporate-holiday-gifts-austin | corporate liquor gifts Austin | Bulk gift orders and the bars and restaurants page | 2026-12-15 | next |
+| corporate-holiday-gifts-austin | corporate liquor gifts Austin | Bulk gift orders and the bars and restaurants page | 2026-12-15 | drafted 2026-12-11 |
 | best-tequila-austin-staff-picks | best tequila Austin | Tequila is among our top online sellers | 2027-01-08 | next |
 | wine-delivery-austin | wine delivery Austin TX | Direct delivery-intent search | 2027-01-15 | next |
 | super-bowl-party-drinks-austin | Super Bowl party drinks delivery Austin | Party-size orders; links to party calculator | 2027-02-05 | next |

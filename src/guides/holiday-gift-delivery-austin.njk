@@ -36,7 +36,7 @@ ctaText: "Pick the bottle, add the address and a note, and our team packs and de
 
         <h2>When Do Holiday Deliveries Go Out?</h2>
         <p>{{ delivery.terms.timing.text }} There's no delivery on Sundays, Christmas Day, or New Year's Day, when Texas law closes liquor stores. That makes Saturday the last delivery day of any weekend, so plan around it.</p>
-        <p>Hours can change around Christmas Eve and New Year's Eve. Before you count on a same-day delivery that week, check the hours on our <a href="/east-austin.html">East Austin</a> and <a href="/lakeway.html">Lakeway</a> store pages, or call the store.</p>
+        <p>We're open regular hours on Christmas Eve and New Year's Eve, so those are good days for a last-minute gift. Holiday hours for each store are on our <a href="/east-austin.html">East Austin</a> and <a href="/lakeway.html">Lakeway</a> pages.</p>
 
         <h2>What Does Delivery Cost?</h2>
         <p><strong>Delivery fee:</strong> {{ delivery.terms.fee.text }} {{ delivery.terms.largeOrders.text }} For a big gift order, that means sending it to an address where you'll be. Full terms are on our <a href="/delivery.html">delivery page</a>.</p>
@@ -57,4 +57,4 @@ ctaText: "Pick the bottle, add the address and a note, and our team packs and de
         <h3>Do you deliver gifts on Sunday?</h3>
         <p>No. Texas liquor stores are closed on Sunday, so deliveries run Monday through Saturday. Our <a href="/guides/texas-liquor-laws-explained.html">Texas liquor laws guide</a> explains why.</p>
         <h3>Will you deliver to my recipient's neighborhood?</h3>
-        <p>Both stores deliver from their own shelves. {{ delivery.zoneFallback }}</p>
+        <p>Our East Austin store serves {{ delivery.zones[0].label }}, and our Lakeway store serves {{ delivery.zones[1].label }}. You can check any ZIP code on our <a href="/delivery.html">delivery page</a>.</p>
