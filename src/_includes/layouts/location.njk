@@ -75,6 +75,7 @@ layout: layouts/base.njk
 {%- if zone.zips | length %}
           <p class="zip-list">ZIP codes: {% for z in zone.zips %}{{ z }}{% if zone.zipNames and zone.zipNames[z] %} ({{ zone.zipNames[z] }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
 {%- endif %}
+          <p class="area-links">Neighborhood delivery: {% set first = true %}{% for a in delivery.areaPages %}{% if a.storeId == storeId %}{% if not first %} &middot; {% endif %}<a href="{{ a.url }}">{{ a.name }}</a>{% set first = false %}{% endif %}{% endfor %}</p>
 {%- endif %}
           <p><a href="{{ store.reviewUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost"><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg> Leave a Google review</a></p>
         </div>

@@ -1,0 +1,65 @@
+---
+layout: layouts/article.njk
+title: "Liquor Delivery in East Austin and Mueller | Monarch Liquor"
+description: "Liquor, wine and beer delivered to East Austin, Mueller, Cherrywood and Windsor Park from Monarch Liquor on MLK, Monday to Saturday. Order online; 21+ with ID."
+headline: "Liquor Delivery in East Austin, Mueller and Cherrywood"
+cardTitle: "Liquor Delivery in East Austin, Mueller and Cherrywood"
+crumb: "East Austin and Mueller Delivery"
+summary: "Monarch Liquor delivers spirits, wine, and beer to East Austin, Mueller, Cherrywood, French Place, and Windsor Park (ZIPs 78702, 78721, 78722, and 78723) from our East Austin store at 1902 E Martin Luther King Jr Blvd. Order online and choose delivery. We deliver Monday through Saturday during store hours to anyone 21 or older with a valid photo ID."
+datePublished: "2026-12-11"
+dateModified: "2026-12-11"
+image: "/images/east-storefront-1280.jpg"
+card: { src: "/images/east-storefront-768.jpg", webp: "/images/east-storefront-768.webp", width: 768, height: 432, alt: "The Monarch Liquor East Austin storefront on MLK Boulevard" }
+schema:
+  article: true
+  breadcrumbs:
+    - { name: Home, url: / }
+    - { name: Guides, url: /guides/ }
+    - { name: "East Austin and Mueller Delivery", url: /guides/liquor-delivery-east-austin-mueller.html }
+ctaHeading: "Order for Delivery"
+ctaText: "Shop online, choose delivery, and our East Austin team brings it to your door."
+---
+{%- set zone = delivery.zones | zoneFor("east-austin") %}
+        <p>Our East Austin store on MLK is in the middle of the neighborhoods it delivers to. Mueller, Cherrywood and Windsor Park are a few minutes away, so your order comes from a nearby shelf, packed and driven by our own team rather than a gig driver.</p>
+
+        <h2>How Does Delivery Work?</h2>
+        <ol>
+          <li><strong>Order online</strong> from our online store and choose delivery at checkout.</li>
+          <li><strong>Add instructions</strong> such as a gate code, unit number or where to park.</li>
+          <li><strong>Have your ID ready.</strong> {{ delivery.terms.idPolicy.text }}</li>
+        </ol>
+
+        <div class="shop-callout">
+          <p><strong>Order now:</strong> delivered from our <a href="/east-austin.html">East Austin store</a>.</p>
+          {% order "guide-callout", "SHOP FOR DELIVERY", "btn-primary" %}
+        </div>
+
+        <h2>Which ZIP Codes Do You Deliver To Nearby?</h2>
+        <p>Our East Austin store delivers to these ZIP codes in and around the area:</p>
+        <ul>
+          <li><strong>78702:</strong> {{ zone.zipNames["78702"] }}</li>
+          <li><strong>78721:</strong> {{ zone.zipNames["78721"] }}</li>
+          <li><strong>78722:</strong> {{ zone.zipNames["78722"] }}</li>
+          <li><strong>78723:</strong> {{ zone.zipNames["78723"] }}</li>
+          <li><strong>78724:</strong> {{ zone.zipNames["78724"] }}</li>
+        </ul>
+        <p>The full list for both stores, and a ZIP checker, are on our <a href="/delivery.html">delivery page</a>.</p>
+
+        <h2>When Do You Deliver, and What Does It Cost?</h2>
+        <p>{{ delivery.terms.timing.text }} Texas law closes liquor stores on Sundays, Thanksgiving, Christmas Day and New Year's Day, so there's no delivery on those days.</p>
+        <p>Delivery fee: {{ delivery.terms.fee.text }} {{ delivery.terms.largeOrders.text }}</p>
+
+        <h2>What Do East Austin Customers Order?</h2>
+        <ul>
+          <li><strong>Cocktail night:</strong> spirits, bitters and mixers for a home bar. Our <a href="/guides/classic-cocktails-at-home.html">classic cocktails guide</a> has the recipes.</li>
+          <li><strong>Whiskey:</strong> Kentucky bourbon and Texas whiskey. See our <a href="/guides/best-bourbon-whiskey-austin.html">bourbon and whiskey staff picks</a>.</li>
+          <li><strong>Backyard hangouts:</strong> beer, seltzers and wine for a crowd, with our <a href="/guides/how-much-alcohol-for-a-party.html">party quantities guide</a> to help with amounts.</li>
+        </ul>
+
+        <h2>Common Questions</h2>
+        <h3>Is it cheaper than the delivery apps?</h3>
+        <p>{{ delivery.directAdvantage }}</p>
+        <h3>Can I pick up instead?</h3>
+        <p>Yes. Choose curbside pickup at checkout and we'll bring the order out to your car at our <a href="/east-austin.html">East Austin store</a>.</p>
+        <h3>What if I'm outside these ZIP codes?</h3>
+        <p>Check our <a href="/lakeway.html">Lakeway store</a>, which covers a different part of town, or call either store and we'll see what we can do. You can also read our <a href="/guides/texas-spirits-guide.html">Texas spirits guide</a> or <a href="/guides/alcohol-delivery-austin-how-it-works.html">how alcohol delivery works in Austin</a>.</p>

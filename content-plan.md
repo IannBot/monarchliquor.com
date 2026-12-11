@@ -14,6 +14,8 @@ Status: `next` = ready to write, `blocked` = needs a fact from the owner first, 
 | super-bowl-party-drinks-austin | Super Bowl party drinks delivery Austin | Party-size orders; links to party calculator | 2027-02-05 | next |
 | valentines-wine-champagne-austin | Valentine's Day wine Austin | Gift and date-night delivery | 2027-02-10 | next |
 | lake-travis-bachelorette-drinks | bachelorette party drinks Lake Travis | Large Lakeway orders and delivery to rentals | 2027-03-01 | next |
-| liquor-delivery-steiner-ranch | liquor delivery Steiner Ranch | Neighborhood delivery page | 2027-01-22 | next |
-| liquor-delivery-east-austin-neighborhoods | liquor delivery Mueller / Cherrywood / East Austin | Neighborhood delivery page | 2027-01-22 | next |
+| liquor-delivery-steiner-ranch | liquor delivery Steiner Ranch | Neighborhood delivery page | 2026-12-11 | drafted 2026-12-11 |
+| liquor-delivery-east-austin-mueller | liquor delivery Mueller / Cherrywood / East Austin | Neighborhood delivery page | 2026-12-11 | drafted 2026-12-11 |
+| liquor-delivery-lakeway-bee-cave | liquor delivery Lakeway / Bee Cave | Neighborhood delivery page | 2026-12-11 | drafted 2026-12-11 |
+| liquor-delivery-downtown-austin | liquor delivery downtown Austin | Neighborhood delivery page | 2026-12-11 | drafted 2026-12-11 |
 | lake-travis-boat-day-checklist | what to bring for a Lake Travis boat day | Spring and summer Lakeway orders | 2027-04-01 | next |
