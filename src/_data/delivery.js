@@ -56,6 +56,14 @@ export default {
   // The direct-vs-apps comparison, shown with the marketplace badges.
   directAdvantage: "Ordering directly from us is usually at least 5% cheaper than the apps, and it arrives faster with fewer issues because our own team packs and delivers it.",
 
+  // Neighborhood delivery pages, linked from the delivery page and store pages.
+  areaPages: [
+    { storeId: "east-austin", name: "East Austin, Mueller and Cherrywood", url: "/guides/liquor-delivery-east-austin-mueller.html" },
+    { storeId: "east-austin", name: "Downtown and Central Austin", url: "/guides/liquor-delivery-downtown-austin.html" },
+    { storeId: "lakeway", name: "Lakeway, Bee Cave and Hudson Bend", url: "/guides/liquor-delivery-lakeway-bee-cave.html" },
+    { storeId: "lakeway", name: "Steiner Ranch", url: "/guides/liquor-delivery-steiner-ranch.html" },
+  ],
+
   // Shown wherever a zone claim is unconfirmed.
   zoneFallback: `Call East Austin ${EAST} or Lakeway ${LAKE} to confirm delivery to your address.`,
 

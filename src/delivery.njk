@@ -125,6 +125,9 @@ schema:
 {%- endfor %}
         </div>
         {% include "partials/zone-checker.njk" %}
+{%- if delivery.areaPages | length %}
+        <p class="area-links"><strong>Delivery by neighborhood:</strong> {% for a in delivery.areaPages %}<a href="{{ a.url }}">{{ a.name }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+{%- endif %}
       </div>
     </section>
 
