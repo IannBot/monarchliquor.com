@@ -1,0 +1,67 @@
+---
+layout: layouts/article.njk
+title: "Wine Delivery in Austin, TX | Monarch Liquor"
+description: "How wine delivery works in Austin with Monarch Liquor: order online, delivery Monday to Saturday from East Austin and Lakeway, the fee, ID rules, and what to pick."
+headline: "Wine Delivery in Austin, TX: How It Works and What to Order"
+cardTitle: "Wine Delivery in Austin"
+crumb: "Wine Delivery in Austin"
+summary: "Monarch Liquor delivers wine across Austin from its East Austin and Lakeway stores. Order online any time, and deliveries go out Monday through Saturday during store hours. The person who accepts the order must be 21 or older with a valid photo ID. Every bottle comes from our own shelves, from weeknight reds under $20 to Texas Hill Country wine."
+datePublished: "2026-12-28"
+dateModified: "2026-12-28"
+image: "/images/wine-bottle-960.jpg"
+card: { src: "/images/wine-bottle-480.jpg", webp: "/images/wine-bottle-480.webp", width: 480, height: 360, alt: "A bottle of red wine on the shelf at Monarch Liquor" }
+schema:
+  article: true
+  breadcrumbs:
+    - { name: Home, url: / }
+    - { name: Guides, url: /guides/ }
+    - { name: "Wine Delivery in Austin", url: /guides/wine-delivery-austin.html }
+ctaHeading: "Wine to Your Door"
+ctaText: "Pick your bottles online and our team brings them from our own shelves in East Austin or Lakeway."
+---
+{%- set east = delivery.zones | zoneFor("east-austin") %}
+{%- set lake = delivery.zones | zoneFor("lakeway") %}
+        <p>Wine is one of the easiest things to have delivered: you know roughly what you like, the bottles travel well, and nobody has to leave dinner to make a store run. Here's how wine delivery works at Monarch Liquor in Austin, and how to pick the right bottles without browsing a shelf.</p>
+
+        <h2>How Does Wine Delivery Work in Austin?</h2>
+        <ol>
+          <li><strong>Order online.</strong> Our online store has the same wine we carry at our <a href="/east-austin.html">East Austin</a> and <a href="/lakeway.html">Lakeway</a> stores, sorted by style.</li>
+          <li><strong>Choose delivery</strong> at checkout and add any gate code or apartment details in the delivery instructions.</li>
+          <li><strong>Be there with ID.</strong> The person who accepts the order must be 21 or older and show a valid government-issued photo ID. We can't leave wine at the door.</li>
+        </ol>
+
+        <div class="shop-callout">
+          <p><strong>Shop wine:</strong> reds, whites, ros&eacute; and sparkling, delivered or ready for curbside pickup.</p>
+          {% order "guide-callout", "SHOP WINE", "btn-primary", "wine" %}
+        </div>
+
+        <h2>When Does Wine Delivery Run?</h2>
+        <p>{{ delivery.terms.timing.text }} Texas liquor stores are closed on Sundays and on a few holidays, so there's no delivery those days. Saturday is the last delivery day of the weekend, which makes it the day to stock up for Sunday dinner.</p>
+
+        <h2>Where Do You Deliver Wine?</h2>
+        <ul>
+          <li><strong>From East Austin:</strong> {{ east.label }}.</li>
+          <li><strong>From Lakeway:</strong> {{ lake.label }}.</li>
+        </ul>
+        <p>Enter your ZIP code on our <a href="/delivery.html">delivery page</a> to see which store delivers to you.</p>
+
+        <h2>How Much Does Wine Delivery Cost?</h2>
+        <p><strong>Delivery fee:</strong> {{ delivery.terms.fee.text }} {{ delivery.terms.largeOrders.text }}</p>
+
+        <h2>What Wine Should I Order for Delivery?</h2>
+        <p>If you can't browse the shelf, order by style rather than label. A few safe starting points from our <a href="/guides/best-wines-under-20-austin.html">wines under $20 staff picks</a>:</p>
+        <ul>
+          <li><strong>Weeknight red:</strong> Spanish Garnacha or a C&ocirc;tes du Rh&ocirc;ne. Juicy, easygoing, and good with almost anything off the grill.</li>
+          <li><strong>Crisp white:</strong> Portuguese Vinho Verde or Chilean Sauvignon Blanc, for Tex-Mex, salads, and a warm afternoon.</li>
+          <li><strong>Something to celebrate:</strong> Spanish Cava or French Cr&eacute;mant, made the same way as Champagne for much less.</li>
+          <li><strong>A Texas bottle:</strong> Fall Creek, Becker, Pedernales Cellars, and William Chris are all Hill Country wineries within a short drive of Austin.</li>
+        </ul>
+        <p>Planning a dinner party or an event? Our <a href="/guides/how-much-alcohol-for-a-party.html">party quantities guide</a> works out how many bottles you need.</p>
+
+        <h2>Common Questions</h2>
+        <h3>Can I have wine delivered as a gift?</h3>
+        <p>Yes. Enter the recipient's address and put your note in the delivery instructions. The recipient must be 21 or older and show ID. Our <a href="/guides/holiday-gift-delivery-austin.html">gift delivery guide</a> walks through it.</p>
+        <h3>Can I return a wine I didn't like?</h3>
+        <p>{{ delivery.terms.returns.text }}</p>
+        <h3>Can you get a wine you don't carry?</h3>
+        <p>{{ delivery.terms.specialOrders.text }}</p>
